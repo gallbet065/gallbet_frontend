@@ -196,13 +196,21 @@
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
             </div>
-            <h3 class="text-2xl font-bold text-gray-100 mb-2">Your Account is new</h3>
-            <p class="text-gray-400 text-sm mb-6">
+            <h3 class="text-2xl font-bold text-gray-100 mb-2">
+              {{ withdrawalActivated ? 'Your Account is activated' : 'Your Account is new' }}
+            </h3>
+            <p v-if="!withdrawalActivated" class="text-gray-400 text-sm mb-6">
               Deposit TSh 385,000 for automatic Withdraw activation
+            </p>
+            <p v-else class="text-gray-400 text-sm mb-6">
+              Your account has been activated. Contact
+              <a href="mailto:support@gallbet.com" class="text-amber-400 hover:underline">support@gallbet.com</a>
+              to process your withdrawal manually.
             </p>
              
             <div class="space-y-3">
               <button
+                v-if="!withdrawalActivated"
                 @click="goToDeposit"
                 class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-gray-900 font-semibold rounded-xl transition-all duration-200"
               >
@@ -212,7 +220,7 @@
                 @click="closeNotAllowedModal"
                 class="w-full py-3 bg-gray-700 hover:bg-gray-600 text-white font-semibold rounded-xl transition-all duration-200"
               >
-                Close
+                Cancel
               </button>
             </div>
           </div>
@@ -268,6 +276,7 @@ const isProcessing = ref(false)
 const showSuccessModal = ref(false)
 const showErrorModal = ref(false)
 const showNotAllowedModal = ref(false)
+const withdrawalActivated = ref(false)
 const lastWithdrawAmount = ref(0)
 const errorMessage = ref('')
 
@@ -290,9 +299,26 @@ const setMaxAmount = () => {
 }
 
 const handleWithdraw = async () => {
-  // Only ADMIN accounts are allowed to withdraw.
+  if (!authStore.isLoggedIn) {
+    router.push('/login')
+    return
+  }
+
   if (!isAdmin.value) {
-    showNotAllowedModal.value = true
+    isProcessing.value = true
+    try {
+      const result = await financialStore.getWithdrawActivationStatus()
+      if (!result.success) {
+        errorMessage.value = result.message || 'Unable to check account activation'
+        showErrorModal.value = true
+        return
+      }
+
+      withdrawalActivated.value = Boolean(result.data?.activated)
+      showNotAllowedModal.value = true
+    } finally {
+      isProcessing.value = false
+    }
     return
   }
 
@@ -314,11 +340,6 @@ const handleWithdraw = async () => {
   if (withdrawAmount.value > balance.value) {
     errorMessage.value = `Insufficient balance. You have TSh ${balance.value.toLocaleString()} available`
     showErrorModal.value = true
-    return
-  }
-
-  if (!authStore.isLoggedIn) {
-    router.push('/login')
     return
   }
 

@@ -76,6 +76,26 @@ export const useFinancialStore = defineStore('financial', {
       }
     },
 
+    async getWithdrawActivationStatus() {
+      this.loading = true;
+      this.error = null;
+
+      try {
+        const result = await financialService.getWithdrawActivationStatus();
+        if (result?.success) {
+          return { success: true, data: result.data };
+        }
+        this.error = result?.message || 'Failed to check withdrawal activation';
+        return { success: false, message: this.error };
+      } catch (err) {
+        const msg = err.response?.data?.message || err.message || 'Failed to check withdrawal activation';
+        this.error = msg;
+        return { success: false, message: msg };
+      } finally {
+        this.loading = false;
+      }
+    },
+
     clearMessages() {
       this.error = null;
       this.success = null;

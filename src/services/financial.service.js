@@ -37,6 +37,11 @@ export const financialService = {
     return response.data;
   },
 
+  async getWithdrawActivationStatus() {
+    const response = await api.get('/money/withdraw/activation');
+    return response.data;
+  },
+
   /**
    * Withdraw funds via mobile money (DB debit via /api/money/withdraw)
    */

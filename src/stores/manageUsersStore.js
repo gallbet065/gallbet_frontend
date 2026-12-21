@@ -155,6 +155,29 @@ export const useManageUsersStore = defineStore('manageUsers', {
       }
     },
 
+    async updateUserRole(id, role) {
+      this.loading = true
+      this.error = null
+
+      try {
+        const result = await manageUsersService.updateUserRole(id, role)
+        if (result.success) {
+          const index = this.users.findIndex(user => user.id === id)
+          if (index !== -1 && result.data) {
+            this.users[index] = { ...this.users[index], ...result.data }
+          }
+          return { success: true, data: result.data }
+        }
+        this.error = result.message
+        return { success: false, message: result.message }
+      } catch (error) {
+        this.error = error.message || 'Failed to update user role'
+        return { success: false, message: this.error }
+      } finally {
+        this.loading = false
+      }
+    },
+
     /**
      * Delete user
      * @param {string} id - User ID

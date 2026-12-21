@@ -117,6 +117,14 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                     </svg>
                   </button>
+                  <button
+                    @click="toggleAdminRole(user)"
+                    :disabled="roleUpdateUserId === user.id || user.id === authStore.userId"
+                    class="px-2 py-1 text-xs text-amber-400 hover:text-amber-300 transition-colors rounded-lg hover:bg-[#2A2A2A] disabled:opacity-50 disabled:cursor-not-allowed"
+                    :title="user.id === authStore.userId ? 'You cannot change your own admin role' : ''"
+                  >
+                    {{ roleUpdateUserId === user.id ? 'Saving...' : user.role === 'ADMIN' ? 'Revoke admin' : 'Make admin' }}
+                  </button>
                   <button @click="openDeleteModal(user)" 
                           class="p-1.5 text-gray-400 hover:text-red-400 transition-colors rounded-lg hover:bg-[#2A2A2A]" 
                           title="Delete User">
@@ -337,10 +345,12 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue'
 import { useManageUsersStore } from '../../../stores/manageUsersStore'
+import { useAuthStore } from '../../../stores/auth/authStore'
 import api from '../../../services/api'
 
 // ── Store ──────────────────────────────────────────────────────────────────
 const manageUsersStore = useManageUsersStore()
+const authStore = useAuthStore()
 
 // ── Local State ────────────────────────────────────────────────────────────
 const searchQuery = ref('')
@@ -356,6 +366,7 @@ const showUserDetailsModal = ref(false)
 const selectedUser = ref(null)
 const balanceAction = ref('add')
 const balanceAmount = ref(0)
+const roleUpdateUserId = ref(null)
 
 // ── Format Helpers ──────────────────────────────────────────────────────────
 function formatMoney(n) {
@@ -505,6 +516,24 @@ function closeDeleteModal() {
       // Clean up if needed
     }
   }, 300)
+}
+
+async function toggleAdminRole(user) {
+  const role = user.role === 'ADMIN' ? 'USER' : 'ADMIN'
+  const action = role === 'ADMIN' ? 'grant admin access to' : 'remove admin access from'
+  if (!window.confirm(`Are you sure you want to ${action} ${user.phone_number}?`)) return
+
+  roleUpdateUserId.value = user.id
+  try {
+    const result = await manageUsersStore.updateUserRole(user.id, role)
+    if (result.success) {
+      alert(`User role updated to ${role}`)
+    } else {
+      alert(result.message || 'Failed to update user role')
+    }
+  } finally {
+    roleUpdateUserId.value = null
+  }
 }
 
 // ── Lifecycle ──────────────────────────────────────────────────────────────

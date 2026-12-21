@@ -123,6 +123,29 @@ const manageUsersService = {
     }
   },
 
+  async updateUserRole(id, role) {
+    try {
+      const response = await api.patch(`/user/${id}/role`, { role })
+      if (response.data?.success) {
+        return {
+          success: true,
+          data: response.data.data,
+          message: response.data.message || 'User role updated successfully'
+        }
+      }
+      return {
+        success: false,
+        message: response.data?.message || 'Failed to update user role'
+      }
+    } catch (error) {
+      console.error('Update user role error:', error)
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Failed to update user role'
+      }
+    }
+  },
+
   /**
    * DELETE /api/user/:id - Delete user (admin only)
    * @param {string} id - User ID

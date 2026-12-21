@@ -161,6 +161,7 @@
 
             <!-- Deposit Button -->
             <button
+              id="deposit-submit"
               type="submit"
               class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 py-3.5 font-bold text-gray-950 shadow-lg shadow-amber-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:from-amber-400 hover:to-amber-300 hover:shadow-amber-500/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:from-gray-700 disabled:to-gray-700 disabled:text-gray-400 disabled:shadow-none"
               :disabled="isProcessing || !depositAmount || depositAmount < MINIMUM_DEPOSIT"
@@ -449,6 +450,18 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+ :global(html[data-theme="light"]) #deposit-submit {
+  background-image: linear-gradient(to right, #f59e0b, #fbbf24) !important;
+  color: #111827 !important;
+}
+
+:global(html[data-theme="light"]) #deposit-submit:disabled {
+  background-image: linear-gradient(to right, #fde68a, #fef3c7) !important;
+  border: 1px solid #f59e0b;
+  color: #78350f !important;
+  opacity: 0.9;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
