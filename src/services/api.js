@@ -7,7 +7,7 @@ import axios from 'axios'
 // http://169.58.130.62/api
 // Create axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://169.58.130.62',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://169.58.130.62/api',
   headers: {
     'Content-Type': 'application/json',   
     'Accept': 'application/json',
