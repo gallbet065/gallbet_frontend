@@ -1,14 +1,14 @@
 import { readonly, ref } from 'vue'
 
 const STORAGE_KEY = 'gallbet-theme'
-const theme = ref('dark')
+const theme = ref('light')
 let initialized = false
 
 export function initializeTheme() {
   if (initialized) return
 
   const savedTheme = localStorage.getItem(STORAGE_KEY)
-  theme.value = savedTheme === 'light' ? 'light' : 'dark'
+  theme.value = savedTheme === 'dark' ? 'dark' : 'light'
   document.documentElement.dataset.theme = theme.value
   initialized = true
 }
