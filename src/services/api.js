@@ -4,10 +4,10 @@ import axios from 'axios'
 // https://vatesbet.com//api/api
 // http://localhost:5000/api
 // Set VITE_API_BASE_URL for the GallBet backend deployment.
-// http://169.58.130.62/api
+// http://167.86.109.15/api
 // Create axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://167.86.109.15/api',
   headers: {
     'Content-Type': 'application/json',   
     'Accept': 'application/json',
