@@ -1,6 +1,6 @@
 <!-- DefaultLayout.vue -->
 <template>
-  <div class="min-h-screen flex flex-col bg-gray-950">
+  <div class="relative min-h-screen flex flex-col bg-slate-100">
     <!-- Loading State -->
     <DefaultLayoutSkeleton v-if="isLoading" />
     
@@ -16,7 +16,7 @@
       />
 
       <!-- Main Content Area (left padding reserved for fixed sidebar) -->
-      <div class="max-w-7xl mx-auto w-full lg:pr-[300px] xl:pr-[360px] 2xl:pr-[420px]">
+      <div class="relative z-10 max-w-7xl mx-auto w-full bg-gray-950 lg:pr-[300px] xl:pr-[360px] 2xl:pr-[420px] lg:border-x lg:border-gray-800">
         <!-- Main Content - shrinks/expands to fit the page content -->
         <slot name="main">
           <router-view v-slot="{ Component, route }">
@@ -31,7 +31,7 @@
 
       <!-- Right Sidebar - Desktop only (fixed, aligned with centered container) -->
       <div
-        class="hidden lg:block lg:fixed lg:top-14 lg:right-[max(0px,calc((100vw-80rem)/2))] lg:h-[calc(100vh-3.5rem)] bg-gray-800 border-l border-gray-700 overflow-y-auto"
+        class="hidden lg:block lg:fixed lg:top-14 lg:right-[max(0px,calc((100vw-80rem)/2))] lg:h-[calc(100vh-3.5rem)] z-20 bg-gray-800 border-l border-gray-700 overflow-y-auto"
         :class="sidebarWidthClass"
       >
         <slot name="sidebar">

@@ -39,7 +39,9 @@ export const useBetStore = defineStore('betStore', () => {
   // ============ SLIP ACTIONS ============
 
   function isSelected(matchId, marketKey) {
-    return slip.value.some(b => b.matchId === matchId && b.marketKey === marketKey)
+    return slip.value.some(
+      b => String(b.matchId) === String(matchId) && b.marketKey === marketKey
+    )
   }
 
   function addToSlip(selection) {
@@ -52,35 +54,30 @@ export const useBetStore = defineStore('betStore', () => {
       return
     }
     
-    const marketKeyRawCandidate = (selection.market_key || selection.market || '1X2')
-    const outcomeKeyRawCandidate = selection.outcome_key != null ? selection.outcome_key : (selection.pick || '1')
-    const identityKeyCandidate = selection.marketKey ||
-      `${matchId}-${marketKeyRawCandidate}-${outcomeKeyRawCandidate}`.toUpperCase()
+    // ============ RAW KEYS KWA BACKEND (haziharibiwi) ============
+    // market_key = soko halisi la DB (1X2, Over_Under, Double_Chance...)
+    // outcome_key = chaguo halisi la DB (1/X/2, OVER 2.5, 1X, Yes...)
+    const marketKeyRaw = selection.market_key || selection.market || '1X2'
+    const outcomeKeyRaw = selection.outcome_key != null ? selection.outcome_key : (selection.pick || '1')
+
+    // identity = ufunguo mmoja wa kudumu kwa kila chaguo:
+    // '<matchId>_<market>_<outcome>' — MatchCard na SportDetail zote zinatumia huu.
+    const identityKey = `${matchId}_${marketKeyRaw}_${outcomeKeyRaw}`
 
     // 1) Chaguo lile lile (identity sawasawa) => toggle off / ondoa kwenye slip
     const sameIdentity = slip.value.findIndex(
-      b => b.matchId === matchId && b.marketKey === identityKeyCandidate
+      b => String(b.matchId) === String(matchId) && b.marketKey === identityKey
     )
     if (sameIdentity !== -1) {
       slip.value.splice(sameIdentity, 1)
       return
     }
 
-    // 2) Match hiyo hiyo + soko hilo hilo => replace pick (kubadilisha chaguo)
-    //    Multi-market ya match hiyo hiyo (soko tofauti) inabaki wote ndani ya slip.
+    // 2) Match hiyo hiyo: chaguo JIPYA hubadilisha chaguo lolote la awali la match hiyo.
+    //    Chaguo moja tu kwa kila match (hata kama soko ni tofauti).
     slip.value = slip.value.filter(
-      b => !(b.matchId === matchId && (b.market_key || b.market || '1X2') === marketKeyRawCandidate)
+      b => String(b.matchId) !== String(matchId)
     )
-    // ============ RAW KEYS KWA BACKEND (haziharibiwi) ============
-    // market_key = soko halisi la DB (1X2, Over_Under, Double_Chance...)
-    // outcome_key = chaguo halisi la DB (1/X/2, OVER 2.5, 1X, Yes...)
-    const marketKeyRaw = selection.market_key || selection.market || '1X2'
-    const outcomeKeyRaw = selection.outcome_key != null ? selection.outcome_key : (selection.pick || '1')
-    
-    // identity = ufunguo wa kipekee wa slip (hudumishwa na page inayoongeza)
-    // MatchCard: '1'/'X'/'2'  |  SportDetail: '<matchId>_<market>_<option>'
-    const identityKey = selection.marketKey ||
-      `${matchId}-${marketKeyRaw}-${outcomeKeyRaw}`.toUpperCase()
     
     const newSelection = {
       ...selection,
@@ -105,7 +102,9 @@ export const useBetStore = defineStore('betStore', () => {
   }
 
   function removeFromSlip(matchId, marketKey) {
-    slip.value = slip.value.filter(b => !(b.matchId === matchId && b.marketKey === marketKey))
+    slip.value = slip.value.filter(
+      b => !(String(b.matchId) === String(matchId) && b.marketKey === marketKey)
+    )
   }
 
   function clearSlip() {

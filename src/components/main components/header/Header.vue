@@ -1,7 +1,7 @@
 <template>
-  <header class="bg-gray-950 shadow-lg sticky top-0 z-50 w-full max-w-7xl mx-auto">
+  <header class="bg-gray-800 shadow-lg sticky top-0 z-50 w-full max-w-7xl mx-auto">
     <!-- ROW 1: Logo + User Actions -->
-    <div class="flex items-center justify-between mx-auto px-2 h-14 bg-gray-950 border-b border-[#2A2A2A]">
+    <div class="flex items-center justify-between mx-auto px-2 h-14 bg-gray-800 border-b border-gray-700">
       <div class="flex items-center gap-1">
         <!-- Hamburger (mobile only) -->
         <button
@@ -30,15 +30,6 @@
       </div>
 
       <div class="flex items-center">
-        <!-- Live indicator -->
-        <RouterLink
-          to="/sports/live"
-          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF3B3B]/10 border border-[#FF3B3B]/25 text-[#FF3B3B] text-xs font-semibold hover:bg-[#FF3B3B]/20 transition-colors"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-[#FF3B3B] animate-pulse" />
-          LIVE
-        </RouterLink>
-
         <button
           type="button"
           class="rounded-lg p-2 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
@@ -125,7 +116,7 @@
           <!-- Balance Chip -->
           <RouterLink
             to="/deposite"
-            class="flex items-center gap-1.5  px-2  py-1.5 sm:py-2 rounded-[8px] sm:rounded-[10px] bg-gray-950 border border-gray-800 hover:border-[#F59E0B] transition-colors"
+            class="flex items-center gap-1.5  px-2  py-1.5 sm:py-2 rounded-[8px] sm:rounded-[10px] bg-gray-900 border border-gray-700 hover:border-[#F59E0B] transition-colors"
           >
             <span class="text-[9px] text-gray-200 font-medium xs:inline">TZS</span>
             <span class="text-xs font-bold text-white">{{ formattedBalance }}</span>
@@ -186,7 +177,7 @@
 <!-- ROW 2: Search Bar -->
     <div 
       v-show="isSearchOpen"
-      class="py-2 sm:py-3 transition-all duration-300 max-w-7xl mx-auto px-2 bg-gray-950"
+      class="py-2 sm:py-3 transition-all duration-300 max-w-7xl mx-auto px-2 bg-gray-800"
       :class="{ 'animate-slide-down': isSearchOpen }"
     >
       <div class="flex items-center gap-1 sm:gap-2">
@@ -259,7 +250,7 @@
     </div>
 
     <!-- ROW 3: Navigation Menu -->
-<div class="bg-gray-950 border-t border-gray-800/50">
+<div class="bg-gray-800 border-t border-gray-700">
   <div class="max-w-7xl mx-auto px-2">
     <nav class="flex items-center overflow-x-auto overflow-y-hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <div class="flex items-center gap-1 sm:gap-2 py-1.5 min-w-max">
@@ -439,7 +430,6 @@ const navLinks = [
   { to: '/', name: 'home', label: 'Home', icon: HomeIcon },
   { to: '/sports', name: 'sports', label: 'Sports', icon: SportsIcon },
   { to: '/sports/live', name: 'live', label: 'Live', icon: LiveIcon, badge: 'LIVE' },
-  { to: '/promotions', name: 'promotions', label: 'Promos', icon: PromoIcon },
   { to: '/leaderboard', name: 'leaderboard', label: 'VIP', icon: VipIcon },
 ]
 

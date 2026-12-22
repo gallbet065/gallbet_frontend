@@ -79,10 +79,9 @@
 
         <!-- Quick Links -->
         <div class="bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden">
-          <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest px-4 pt-3 pb-2">Shortcuts</p>
-
-          <RouterLink v-for="link in quickLinks" :key="link.to" :to="link.to"
-            class="flex items-center gap-3 px-4 py-3 border-t border-gray-700 text-gray-400 text-xs font-semibold hover:bg-gray-700 hover:text-white transition-all">
+          <RouterLink v-for="(link, linkIdx) in quickLinks" :key="link.to" :to="link.to"
+            class="flex items-center gap-3 px-4 py-3 text-gray-400 text-xs font-semibold hover:bg-gray-700 hover:text-white transition-all"
+            :class="linkIdx > 0 ? 'border-t border-gray-700' : ''">
             <span class="text-base w-5 text-center">{{ link.icon }}</span>
             <span class="flex-1">{{ link.label }}</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-30"><path d="M9 18l6-6-6-6"/></svg>
@@ -94,26 +93,24 @@
             <span class="flex-1 text-left">Logout</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-30"><path d="M9 18l6-6-6-6"/></svg>
           </button>
+
+          <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest px-4 pt-3 pb-2 border-t border-gray-700">Account</p>
+
+          <button v-for="tab in tabs" :key="tab.id"
+            class="w-full flex items-center gap-3 px-4 py-3 border-t border-gray-700 text-xs font-semibold transition-all"
+            :class="activeTab === tab.id
+              ? 'bg-gray-700/60 text-amber-400'
+              : 'text-gray-400 hover:bg-gray-700 hover:text-white'"
+            @click="activeTab = tab.id">
+            <span class="text-base w-5 text-center">{{ tab.icon }}</span>
+            <span class="flex-1 text-left">{{ tab.label }}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-30"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
         </div>
       </div>
 
       <!-- ── RIGHT CONTENT ── -->
-      <div class="bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden">
-
-        <!-- Tabs -->
-        <div class="flex border-b border-gray-700">
-          <button v-for="tab in tabs" :key="tab.id"
-            class="flex-1 flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold border-b-2 transition-all"
-            :class="activeTab === tab.id
-              ? 'text-amber-400 border-amber-400'
-              : 'text-gray-500 border-transparent hover:text-gray-300'"
-            @click="activeTab = tab.id">
-            <span>{{ tab.icon }}</span>
-            {{ tab.label }}
-          </button>
-        </div>
-
-    
+      <div class="min-w-0 bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden">
 
         <!-- ── SETTINGS TAB ── -->
         <div v-if="activeTab === 'settings'" class="p-5 space-y-4">
@@ -257,7 +254,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 
 // ---- State ----
-const activeTab = ref('overview')
+const activeTab = ref('settings')
 const logoutModal = ref(false)
 const updatingProfile = ref(false)
 const updatingPassword = ref(false)
@@ -342,8 +339,6 @@ const tabs = [
 const quickLinks = computed(() => {
   const links = [
     { to: '/bets', icon: '📋', label: 'My Bets' },
-    { to: '/transactions', icon: '💳', label: 'Transactions' },
-    { to: '/promotions', icon: '🎁', label: 'Promotions' },
   ]
  if (user.value?.role === 'ADMIN' || user.value?.role === 'AGENT') {
   links.push({ to: '/admin', icon: '🛠️', label: 'Admin Panel' })

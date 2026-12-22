@@ -11,8 +11,7 @@
       :aria-hidden="isHidden"
       :inert="isHidden"
     >
-      <div class="relative bg-[#0A0A0B]/95 backdrop-blur-2xl border-t border-[#221C16]">
-        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D4AF6A]/35 to-transparent" />
+      <div class="relative bg-gray-800 border-t border-gray-700">
 
         <div class="flex items-end justify-around h-[64px] px-1">
 
@@ -78,7 +77,7 @@
               </span>
               <span
                 v-if="betSlipCount > 0"
-                class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#E7C181] to-[#C79A4D] text-[#1A1410] text-[10px] font-bold flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.5)] ring-2 ring-[#0A0A0B]"
+                class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-gray-950 text-[10px] font-bold flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.5)] ring-2 ring-gray-800"
               >
                 {{ betSlipCount }}
               </span>
@@ -100,7 +99,7 @@
               </svg>
               <span
                 v-if="myBetsCount > 0"
-                class="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-gradient-to-b from-[#C84450] to-[#8E2229] text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-[#0A0A0B]"
+                class="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-amber-500 text-gray-950 text-[9px] font-bold flex items-center justify-center ring-2 ring-gray-800"
               >
                 {{ myBetsCount }}
               </span>
@@ -212,12 +211,7 @@ setTimeout(() => {
     0 72%,
     0 42%
   );
-  background: linear-gradient(
-    180deg,
-    rgba(212, 175, 106, 0.3) 0%,
-    rgba(181, 51, 61, 0.22) 48%,
-    transparent 100%
-  );
+  background: rgba(245, 158, 11, 0.14);
 }
 
 .active-tab-indicator {
@@ -228,37 +222,37 @@ setTimeout(() => {
   height: 2px;
   transform: translateX(-50%);
   border-radius: 9999px;
-  background: linear-gradient(90deg, #D4AF6A, #D97706);
+  background: #F59E0B;
 }
 
 .fab-idle {
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
 }
 .fab-active {
-  filter: drop-shadow(0 8px 20px rgba(181, 51, 61, 0.45)) drop-shadow(0 2px 8px rgba(212, 175, 106, 0.25));
+  filter: drop-shadow(0 8px 20px rgba(245, 158, 11, 0.45));
 }
 
 .rim-idle {
-  background: linear-gradient(155deg, #2C2730, #18151A);
+  background: #374151;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 .rim-active {
-  background: linear-gradient(155deg, #E7C181, #8E6A2E 55%, #D97706);
+  background: #F59E0B;
 }
 
 .chip-idle {
   position: absolute;
   inset: 4px;
-  background: radial-gradient(circle at 32% 28%, #2A2630, #16131A);
+  background: #1F2937;
 }
 .chip-active {
   position: absolute;
   inset: 4px;
-  background: radial-gradient(circle at 32% 28%, #C8333D, #7A1B22 80%);
+  background: #F59E0B;
 }
 
 .pulse-ring {
-  border: 1.5px solid rgba(212, 175, 106, 0.55);
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
   animation: pulseRing 2.2s ease-out infinite;
 }
 

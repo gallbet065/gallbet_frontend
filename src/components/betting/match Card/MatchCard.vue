@@ -1,7 +1,7 @@
 <template>
   <article
     @click="$emit('click')"
-    class="group border-b border-[#30323A] bg-[#1B1D24] px-3 py-3 transition-colors duration-150 last:border-b-0 hover:bg-[#23262F]"
+    class="group border-b border-gray-700 bg-gray-800 px-3 py-3 transition-colors duration-150 last:border-b-0 hover:bg-gray-700/60"
   >
     <div class="flex items-center justify-between gap-3">
       <div class="flex min-w-0 items-center gap-2">
@@ -19,7 +19,7 @@
         </span>
         <span
           v-else-if="game.status === 'FINISHED'"
-          class="rounded-md bg-gray-800 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-gray-400"
+          class="rounded-md bg-gray-700 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-gray-300"
         >
           FT
         </span>
@@ -32,7 +32,7 @@
         </span>
         <span
           v-else
-          class="rounded-md bg-gray-800 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-gray-400"
+          class="rounded-md bg-gray-700 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-gray-300"
         >
           Upcoming
         </span>
@@ -78,7 +78,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-px overflow-hidden rounded-sm bg-[#454852] p-px" @click.stop>
+      <div class="grid grid-cols-3 gap-px overflow-hidden rounded-sm bg-gray-600 p-px" @click.stop>
         <button
           v-for="outcome in outcomes"
           :key="outcome.type"
@@ -307,9 +307,11 @@ const oddsAriaLabel = (outcome) => isOddsSelectionLocked(outcome.type)
   ? `${outcome.name} odds locked`
   : `${outcome.name} odds ${formatOdds(oddsValue(outcome.type))}`
 
+const slipKeyForOutcome = (outcomeKey) => `${props.game.id}_1X2_${outcomeKey}`
+
 const isSelected = (type) => {
-  const marketKey = type === 'home' ? '1' : type === 'draw' ? 'X' : '2'
-  return betStore.isSelected(props.game.id, marketKey)
+  const outcomeKey = type === 'home' ? '1' : type === 'draw' ? 'X' : '2'
+  return betStore.isSelected(props.game.id, slipKeyForOutcome(outcomeKey))
 }
 
 const getButtonClass = (type) => {
@@ -317,27 +319,28 @@ const getButtonClass = (type) => {
   const hasOdds = oddsValue(type) !== null
 
   if (isOddsSelectionLocked(type)) {
-    return 'bg-gray-800/70 text-gray-500 border-gray-700 cursor-not-allowed'
+    return 'bg-gray-700/70 text-gray-500 border-gray-600 cursor-not-allowed'
   }
   
   if (selected) {
     return 'selected bg-[#F59E0B] text-gray-950 shadow-lg shadow-[#F59E0B]/20 ring-1 ring-[#F59E0B]'
   }
   if (!hasOdds) {
-    return 'bg-[#252830] text-gray-600 cursor-not-allowed'
+    return 'bg-gray-700/70 text-gray-500 cursor-not-allowed'
   }
-  return 'odds-glow bg-[#30333B] text-[#F59E0B] hover:bg-[#3A3D46] hover:text-[#F59E0B]'
+  return 'odds-glow bg-gray-700 text-[#F59E0B] hover:bg-gray-600 hover:text-[#F59E0B]'
 }
 
 const handleOddsClick = (type) => {
   const odds = oddsValue(type)
   if (!odds || isOddsSelectionLocked(type)) return
   
-  const marketKey = type === 'home' ? '1' : type === 'draw' ? 'X' : '2'
+  const outcomeKey = type === 'home' ? '1' : type === 'draw' ? 'X' : '2'
   const pick = type === 'home' ? '1' : type === 'draw' ? 'X' : '2'
+  const slipKey = slipKeyForOutcome(outcomeKey)
   
-  if (betStore.isSelected(props.game.id, marketKey)) {
-    betStore.removeFromSlip(props.game.id, marketKey)
+  if (betStore.isSelected(props.game.id, slipKey)) {
+    betStore.removeFromSlip(props.game.id, slipKey)
     return
   }
   
@@ -346,9 +349,9 @@ const handleOddsClick = (type) => {
     matchName: `${props.game.homeTeam} vs ${props.game.awayTeam}`,
     league: props.game.league,
     market: '1X2 | Full Time',
-    marketKey: marketKey,
+    marketKey: slipKey,
     market_key: '1X2',
-    outcome_key: marketKey,
+    outcome_key: outcomeKey,
     pick: pick,
     odds,
     type: 'sports',

@@ -34,10 +34,10 @@
         <div  
           v-for="(matches, leagueName) in filteredGames" 
           :key="leagueName"
-          class="mx-2 mb-3 overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-lg shadow-black/10"
+          class="mx-2 mb-3 overflow-hidden rounded-xl border border-gray-700 bg-gray-800 shadow-lg shadow-black/10"
         >
           <!-- League Header -->
-          <div class="flex items-center justify-between gap-3 rounded-t-xl border-l-4 border-amber-500 bg-gradient-to-r from-gray-800 to-gray-900 px-3 py-2.5 text-white">
+          <div class="flex items-center justify-between gap-3 rounded-t-xl border-l-4 border-amber-500 bg-gradient-to-r from-gray-700 to-gray-800 px-3 py-2.5 text-white">
             <span class="flex min-w-0 items-center gap-2 text-[13px] sm:text-sm font-bold truncate">
               <span class="shrink-0 text-sm text-amber-400" aria-hidden="true">⚽</span>
               <span class="truncate">
@@ -74,7 +74,7 @@
           </div>
 
           <!-- Matches for this league -->
-          <div v-if="!isLeagueCollapsed(leagueName)" class="overflow-hidden rounded-t-lg bg-gray-900">
+          <div v-if="!isLeagueCollapsed(leagueName)" class="overflow-hidden rounded-t-lg bg-gray-800">
             <MatchCard 
               v-for="game in matches" 
               :key="game.id"

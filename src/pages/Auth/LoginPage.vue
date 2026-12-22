@@ -1,9 +1,12 @@
 <!-- pages/Auth/LoginPage.vue -->
 <template>
   <div>
-    <div class="mb-8">
-      <h2 class="text-2xl font-bold text-white">Welcome back 👋</h2>
-      <p class="text-sm text-gray-500 mt-1">Login to continue betting</p>
+    <div class="mb-7">
+      <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">Welcome back</span>
+      <h2 class="mt-2 text-3xl font-black tracking-tight text-white">
+        Sign in to <span class="text-amber-400">GallBet</span>
+      </h2>
+      <p class="text-sm text-gray-400 mt-1.5">Enter your phone number and password to continue.</p>
     </div>
 
     <form class="space-y-4" @submit.prevent="handleLogin">
