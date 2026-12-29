@@ -47,27 +47,6 @@
               </div>
             </div>
 
-            <!-- Quick Amount Buttons -->
-            <div>
-              <label class="block text-sm text-gray-400 mb-2">Quick Amount</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button
-                  v-for="amount in quickWithdrawAmounts"
-                  :key="amount"
-                  type="button"
-                  @click="withdrawAmount = amount"
-                  :disabled="amount > balance || amount > MAXIMUM_WITHDRAW"
-                  class="py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-400 text-sm hover:border-amber-500 hover:text-amber-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                  :class="{ 
-                    'border-amber-500 text-amber-400 bg-amber-500/10': withdrawAmount === amount,
-                    'opacity-50 cursor-not-allowed': amount > balance || amount > MAXIMUM_WITHDRAW
-                  }"
-                >
-                  TSh {{ amount.toLocaleString() }}
-                </button>
-              </div>
-            </div>
-
             <!-- Withdraw Button -->
             <button
               type="submit"
