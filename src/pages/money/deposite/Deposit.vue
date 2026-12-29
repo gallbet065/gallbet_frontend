@@ -17,34 +17,6 @@
             <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Deposit Funds</h1>
             <p class="mt-1 text-sm text-gray-400">Add funds to your account securely via Mobile Money</p>
           </div>
-          <div class="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-300 sm:flex" aria-hidden="true">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="3"/>
-              <path d="M3 9h18M16 14h2"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-      
-
-      <!-- Balance Card -->
-      <div class="relative mb-5 overflow-hidden rounded-2xl border border-amber-400/20 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 p-5 shadow-xl shadow-black/20 sm:p-6">
-        <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-amber-500/10 blur-3xl"></div>
-        <div class="relative flex items-center justify-between gap-4">
-          <div>
-            <p class="text-xs font-medium text-gray-400">Available Balance</p>
-            <div class="mt-1 flex items-baseline gap-2">
-              <p class="text-3xl font-bold tracking-tight text-white tabular-nums">{{ formattedBalance }}</p>
-              <span class="text-xs font-semibold uppercase tracking-wide text-amber-300">TSh</span>
-            </div>
-          </div>
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gray-700 bg-gray-800/80 text-amber-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H20v14H5.5A2.5 2.5 0 0 1 3 16.5v-9Z"/>
-              <path d="M3 8h17M16 13h4"/>
-              <circle cx="16" cy="13" r=".5" fill="currentColor"/>
-            </svg>
-          </div>
         </div>
       </div>
 
