@@ -3,26 +3,14 @@
   <div class="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800">
     <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6">
       
-      <!-- Page Header -->
-      <div class="mb-8">
-        <RouterLink to="/profile" class="inline-flex items-center gap-2 text-gray-400 hover:text-amber-400 transition-colors text-sm mb-2">
+      <!-- Back Button -->
+      <div class="mb-6">
+        <RouterLink to="/profile" class="inline-flex items-center gap-2 text-gray-400 hover:text-amber-400 transition-colors text-sm">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
           Back to Profile
         </RouterLink>
-        <h1 class="text-3xl font-bold text-gray-100">Withdraw Funds</h1>
-        <p class="text-gray-400 text-sm mt-1">Withdraw your winnings securely</p>
-      </div>
-
-      <!-- Balance Card -->
-      <div class="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-2xl p-6 mb-8">
-        <div class="flex flex-col sm:flex-row items-center sm:items-center justify-center gap-4">
-          <div>
-            <p class="text-gray-400 text-sm">Available Balance</p>
-            <p class="text-2xl font-bold text-gray-100 mt-1">{{ formattedBalance }}</p>
-          </div>
-        </div>
       </div>
 
       <!-- Withdraw Form -->
