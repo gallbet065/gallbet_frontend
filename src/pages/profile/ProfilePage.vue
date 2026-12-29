@@ -44,7 +44,6 @@
             <p class="text-sm font-mono text-gray-400 font-medium tracking-wide">
               +{{ user.phone_number }}
             </p>
-            <span class="px-2 py-0.5 rounded-full text-[8px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wider">verified</span>
           </div>
 
           <!-- Action Buttons -->
