@@ -3,38 +3,19 @@
   <div class="min-h-screen bg-[#111318] pb-24 text-white">
     <div class="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
       
-      <!-- Page Header -->
+      <!-- Back Button -->
       <div class="mb-6">
-        <RouterLink to="/profile" class="mb-4 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-gray-400 transition-colors hover:text-amber-300">
+        <RouterLink to="/profile" class="inline-flex items-center gap-2 rounded-lg text-sm font-medium text-gray-400 transition-colors hover:text-amber-300">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
           Back to Profile
         </RouterLink>
-        <div class="flex items-center justify-between gap-4">
-          <div class="min-w-0">
-            <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">Wallet</p>
-            <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Deposit Funds</h1>
-            <p class="mt-1 text-sm text-gray-400">Add funds to your account securely via Mobile Money</p>
-          </div>
-        </div>
       </div>
 
       <!-- Deposit Form -->
       <div class="space-y-5">
         <div class="flex-1 rounded-2xl border border-gray-800 bg-gray-900/90 p-5 shadow-xl shadow-black/10 sm:p-6">
-          <div class="mb-5 flex items-center gap-3">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 text-amber-300">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <div>
-              <h2 class="text-base font-semibold text-white sm:text-lg">Deposit Amount</h2>
-              <p class="mt-0.5 text-xs text-gray-400">Choose how much you want to add</p>
-            </div>
-          </div>
-
           <div class="mb-5">
             <p class="mb-2.5 text-sm font-medium text-gray-300">Select payment method</p>
             <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Payment method">
