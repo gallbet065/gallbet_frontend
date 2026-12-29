@@ -116,7 +116,7 @@
             <button
               id="deposit-submit"
               type="submit"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 py-3.5 font-bold text-gray-950 shadow-lg shadow-amber-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-amber-500/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400 disabled:shadow-none"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 py-3.5 font-bold text-gray-950 shadow-lg shadow-amber-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-amber-500/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-600 disabled:text-gray-300 disabled:shadow-none"
               :disabled="isProcessing || !depositAmount || depositAmount < MINIMUM_DEPOSIT"
             >
               <template v-if="!isProcessing">
@@ -415,11 +415,11 @@ onBeforeUnmount(() => {
 }
 
 :global(html[data-theme="light"]) #deposit-submit:disabled {
-  background-color: #fde68a !important;
+  background-color: #E5E7EB !important;
   background-image: none !important;
-  border: 1px solid #f59e0b;
-  color: #78350f !important;
-  opacity: 0.9;
+  border: 1px solid #D1D5DB;
+  color: #6B7280 !important;
+  opacity: 1;
 }
 
 @keyframes fadeIn {
