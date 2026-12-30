@@ -137,10 +137,6 @@
             <p class="text-gray-400 text-sm mb-4">
               TSh {{ lastWithdrawAmount.toLocaleString() }} has been withdrawn from your balance
             </p>
-            <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 mb-6">
-              <p class="text-gray-400 text-xs">New Balance</p>
-              <p class="text-gray-100 font-bold text-lg">{{ formattedBalance }}</p>
-            </div>
             <button
               @click="closeSuccessModal"
               class="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-semibold rounded-xl transition-all duration-200"
