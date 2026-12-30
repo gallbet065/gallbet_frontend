@@ -33,30 +33,34 @@
         
         <!-- Status Banner -->
         <div 
-          class="p-3 rounded-t-xl flex items-center justify-between"
-          :class="isWon ? 'bg-gradient-to-r from-amber-900/80 to-amber-950/40 border-t border-amber-700/30' : 
+          class="p-4 sm:p-5 rounded-t-xl flex items-center justify-between gap-3"
+          :class="isWon ? 'bg-gradient-to-r from-[#c9a987] to-[#7a5a44] border-t border-amber-700/30' : 
                    isLost ? 'bg-gradient-to-r from-red-900/90 to-red-950/80 border border-red-700/30' : 
-                   isCashedOut ? 'bg-gradient-to-r from-amber-900/80 to-amber-950/40 border-t border-amber-700/30' :
+                   isCashedOut ? 'bg-gradient-to-r from-[#c9a987] to-[#7a5a44] border-t border-amber-700/30' :
                    'bg-gradient-to-r from-amber-900/80 to-amber-950/40 border-t border-amber-700/30'"
         >
-          <div class="flex items-center gap-3">
-            <span class="text-4xl">{{ isWon ? '🏆' : isLost ? '😔' : isCashedOut ? '💰' : '⏳' }}</span>
-            <div>
-              <p class="text-white font-semibold text-sm my-5">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-4xl sm:text-5xl shrink-0">{{ isWon ? '🏆' : isLost ? '😔' : isCashedOut ? '💰' : '⏳' }}</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-sm" :class="isWon || isCashedOut ? 'text-white' : 'text-white'" :style="isWon || isCashedOut ? 'color:#fff !important' : ''">
                 {{ isWon ? 'Bet Won!' : isLost ? 'Bet Lost' : isCashedOut ? 'Bet Cashed Out!' : 'Bet in Progress' }}
               </p>
-              <p class="text-['20px'] font-bold italic text-gray-100">
+              <p class="text-sm font-bold italic" :class="isWon || isCashedOut ? 'text-white' : 'text-gray-100'" :style="isWon || isCashedOut ? 'color:#fff !important' : ''">
                 {{ isWon ? 'Congratulations on your win!' : isLost ? '💪 Better luck next time!' : isCashedOut ? '🎯 You locked in your payout early' : '⏳ Waiting for results...' }}
               </p>
             </div>
           </div>
           <span 
-            class="px-4 py-3 text-xs font-bold rounded-full"
-            :class="isWon ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 
-                     isLost ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 
-                     isCashedOut ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
+            class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-full shrink-0"
+            :class="isWon ? 'bg-green-500 text-white' : 
+                     isLost ? 'bg-red-500 text-white' : 
+                     isCashedOut ? 'bg-amber-500 text-white' :
                      'bg-amber-500/20 text-amber-400 border border-amber-500/30'"
+            :style="isWon ? 'color:#fff !important' : ''"
           >
+            <svg v-if="isWon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
             {{ isWon ? 'WON' : isLost ? 'LOST' : isCashedOut ? 'CASHED OUT' : 'OPEN' }}
           </span>
         </div>
@@ -96,12 +100,9 @@
             <div class="flex items-center justify-between">
               <p class="text-sm text-gray-900 font-bold">Payout</p>
               <div class="text-right">
-                <p class="text-amber-900 font-bold text-sm">
+                <p class="font-bold text-sm" :class="isLost ? 'text-red-500' : 'text-green-600'">
                   TZS {{ formatNumber(payout) }}
                 </p>
-                <span v-if="resultLabel" class="text-xs font-semibold" :class="isWon ? 'text-amber-400' : isLost ? 'text-red-400' : 'text-amber-400'">
-                  {{ resultLabel }}
-                </span>
               </div>
             </div>
           </div>
@@ -159,7 +160,7 @@
                   <p class="text-xs font-medium text-amber-400">{{ selections.length }} {{ selections.length === 1 ? 'pick' : 'picks' }}</p>
                 </div>
               </div>
-              <span class="text-xs font-bold uppercase tracking-wide text-amber-400 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-1">
+              <span class="text-xs font-bold uppercase tracking-wide text-green-600 bg-green-50 border border-green-200 rounded-full px-2.5 py-1">
                 {{ selectionsSummary }}
               </span>
             </div>
@@ -223,9 +224,13 @@
                   </div>
                   <span
                     v-if="isMatchFinished(selection)"
-                    class="shrink-0 text-xs text-amber-400 font-bold uppercase tracking-wide"
+                    class="shrink-0 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide"
                     :class="getResultClass(selection.result)"
                   >
+                    <svg v-if="String(selection.result || '').toUpperCase() === 'WON'" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="m8.5 12 2.5 2.5 4.5-5"/>
+                    </svg>
                     {{ selection.result || 'PENDING' }}
                   </span>
                   <span
@@ -393,16 +398,16 @@ const formatOutcomeLabel = (outcomeKey) => {
 // ---- Result Class ----
 const getResultClass = (result) => {
   const r = String(result || '').toUpperCase()
-  if (r === 'WON') return 'text-amber-600'
-  if (r === 'LOST') return 'text-amber-600'
+  if (r === 'WON') return 'text-green-600'
+  if (r === 'LOST') return 'text-red-500'
   if (r === 'VOID' || r === 'CANCELLED' || r === 'REFUNDED') return 'text-slate-500'
   return 'text-amber-600'
 }
 
 const getAccentClass = (result) => {
   const r = String(result || '').toUpperCase()
-  if (r === 'WON') return 'bg-amber-500'
-  if (r === 'LOST') return 'bg-amber-500'
+  if (r === 'WON') return 'bg-green-500'
+  if (r === 'LOST') return 'bg-red-500'
   if (r === 'VOID' || r === 'CANCELLED' || r === 'REFUNDED') return 'bg-slate-300'
   return 'bg-amber-400'
 }
