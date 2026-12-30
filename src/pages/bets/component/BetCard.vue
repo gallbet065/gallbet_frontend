@@ -162,7 +162,7 @@ const statusClass = computed(() => {
     return 'bg-gray-900 text-amber-400 border border-amber-800/30'
   }
   if (isWon.value) {
-    return 'bg-gray-900 text-amber-400 border border-amber-800/30'
+    return 'bg-[#0f172a] text-green-500 border border-green-500/30'
   }
   if (isLost.value) {
     return 'bg-red-900 text-red-400 border border-red-800/30'
@@ -175,7 +175,7 @@ const statusClass = computed(() => {
 
 const statusDotClass = computed(() => {
   if (isCashedOut.value) return 'bg-amber-400'
-  if (isWon.value) return 'bg-amber-400'
+  if (isWon.value) return 'bg-green-500'
   if (isLost.value) return 'bg-red-400'
   if (isOpen.value) return 'bg-gray-900 animate-pulse'
   return 'bg-gray-400'
