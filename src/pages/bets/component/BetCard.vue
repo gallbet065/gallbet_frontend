@@ -38,7 +38,7 @@
       <!-- Payout -->
       <div class="text-end">
         <p class="text-[9px] text-gray-900 uppercase tracking-wider">Payout</p>
-        <p class="font-bold text-sm" :class="isOpen ? 'text-green-500' : isLost ? 'text-red-400' : 'text-green-500'">{{ payoutDisplay }}</p>
+        <p class="font-bold text-sm" :class="isOpen ? 'text-amber-500' : isLost ? 'text-red-400' : 'text-green-500'">{{ payoutDisplay }}</p>
       </div>
     </div>
 

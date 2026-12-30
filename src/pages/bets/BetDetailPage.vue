@@ -100,7 +100,7 @@
             <div class="flex items-center justify-between">
               <p class="text-sm text-gray-900 font-bold">Payout</p>
               <div class="text-right">
-                <p class="font-bold text-sm" :class="isLost ? 'text-red-500' : 'text-green-600'">
+                <p class="font-bold text-sm" :class="isOpen ? 'text-amber-500' : isLost ? 'text-red-500' : 'text-green-600'">
                   TZS {{ formatNumber(payout) }}
                 </p>
               </div>
