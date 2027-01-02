@@ -220,8 +220,8 @@ const authService = {
       
       return {
         success: true,
-        userId: response.data?.userId,
-        message: response.data?.message || 'Reset link sent'
+        message: response.data?.message || 'Verification code sent',
+        expiresIn: response.data?.expires_in
       }
     } catch (error) {
       console.error('Forgot password error:', error)
@@ -232,14 +232,28 @@ const authService = {
     }
   },
 
-  async resetPassword(userId, newPassword, confirmPassword) {
+  async resetPassword(phone_number, code, newPassword, confirmPassword) {
     try {
+      // Clean phone number
+      const cleanedPhone = String(phone_number || '').replace(/\D/g, '')
+
+      // Ensure it starts with 255
+      let finalPhone = cleanedPhone
+      if (!cleanedPhone.startsWith('255')) {
+        if (cleanedPhone.startsWith('0')) {
+          finalPhone = '255' + cleanedPhone.substring(1)
+        } else if (cleanedPhone.length === 9) {
+          finalPhone = '255' + cleanedPhone
+        }
+      }
+
       const response = await api.post('/auth/reset-password', {
-        userId,
+        phone_number: finalPhone,
+        code: String(code || '').trim(),
         newPassword,
         confirmPassword
       })
-      
+
       return {
         success: true,
         message: response.data?.message || 'Password reset successfully'

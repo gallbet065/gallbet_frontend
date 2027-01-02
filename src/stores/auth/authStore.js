@@ -338,13 +338,13 @@ export const useAuthStore = defineStore('auth', {
       }
     },
     
-    // ============ RESET PASSWORD ============
-    async resetPassword(userId, newPassword, confirmPassword) {
+    // ============ RESET PASSWORD (OTP) ============
+    async resetPassword(phone_number, code, newPassword, confirmPassword) {
       this.isLoading = true
       this.error = null
       
       try {
-        const result = await authService.resetPassword(userId, newPassword, confirmPassword)
+        const result = await authService.resetPassword(phone_number, code, newPassword, confirmPassword)
         return result
       } catch (error) {
         this.error = error.message

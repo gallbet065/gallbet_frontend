@@ -48,6 +48,12 @@ const routes = [
         meta: { title: "Register", guest: true }
       },
       {
+        path: "forgot-password",
+        name: "forgot-password",
+        component: () => import('../pages/Auth/ForgotPassword.vue'),
+        meta: { title: "Forgot Password", guest: true }
+      },
+      {
         path: "",
         redirect: { name: "login" }
       }
@@ -56,6 +62,7 @@ const routes = [
 
   { path: "/login", redirect: "/auth/login" },
   { path: "/register", redirect: "/auth/register" },
+  { path: "/forgot-password", redirect: "/auth/forgot-password" },
 
   // ════════════════════════════════════════════════════════════════════
   // 2. MAIN LAYOUT ROUTES
