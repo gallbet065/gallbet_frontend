@@ -237,11 +237,6 @@
           Login to Bet
         </AppButton>
 
-        <!-- Bet placement error (e.g. maximum 3 bets reached) -->
-        <p v-if="isLoggedIn && betStore.error" class="text-xs text-red-500 text-center font-medium">
-          {{ betStore.error }}
-        </p>
-
         <p class="text-[10px] text-gray-500 text-center">20% Excise Duty · Must be 18+</p>
       </div>
     </div>
@@ -456,8 +451,8 @@ const handlePlaceBet = async () => {
     if (result.success) {
       placedBet.value = result.data
       toast.success('🎉 Bet placed successfully!')
-    } else {
-      toast.error(result.error || '❌ Failed to place bet')
+    } else if (result.error) {
+      toast.error(result.error)
     }
   } catch (error) {
     toast.error('❌ An error occurred while placing bet')

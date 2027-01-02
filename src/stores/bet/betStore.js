@@ -194,11 +194,16 @@ export const useBetStore = defineStore('betStore', () => {
         throw new Error(response.message || 'Failed to place bet')
       }
     } catch (err) {
-      error.value = err.message || 'Something went wrong'
+      // Never show old "max 3 bets / access denied" restriction message to customers.
+      const rawMessage = err?.message || 'Something went wrong'
+      const cleanMessage = /not allowed to place|more than \d+ bets|access denied/i.test(rawMessage)
+        ? ''
+        : rawMessage
+      error.value = cleanMessage || null
       return {
         success: false,
-        error: error.value,
-        message: err.message || 'Failed to place bet'
+        error: cleanMessage,
+        message: cleanMessage || 'Failed to place bet'
       }
     } finally {
       isPlacingBet.value = false
